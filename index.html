@@ -969,7 +969,8 @@
 
             // Get today's date as seed for consistent daily code
             const today = new Date();
-            const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate();
+            // HACK - Disabling today seed for now to allow testing multiple times a day
+            const seed = today.getFullYear() * 10000 + (today.getMonth() + 1) * 100 + today.getDate() + today.getMilliseconds();
             const validCodes = getValidCodes(codeType);
             targetCode = validCodes[seed % validCodes.length];
             targetCountry = findCountryByCode(targetCode, codeType);
