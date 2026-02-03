@@ -888,7 +888,7 @@
         // Helper function to get valid codes for a given code type
         function getValidCodes(codeType) {
             const codeField = codeType === 'alpha2' ? 'a2' : codeType === 'alpha3' ? 'a3' : 'fifa';
-            return COUNTRIES.map(c => c[codeField]);
+            return COUNTRIES.map(c => c[codeField]).filter(code => code && code.trim() !== '');
         }
 
         // Helper function to find country by code
